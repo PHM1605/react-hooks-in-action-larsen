@@ -1,7 +1,12 @@
+import data from "../../static.json";
+const {users} = data;
+
 export default function UserPicker() {
   return (
     <select>
-      <option>Users</option>
+      {users.map(u => (
+        <option key={u.id}>{u.name}</option>
+      ))}
     </select>
   )
 }
