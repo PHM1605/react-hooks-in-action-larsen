@@ -1,3 +1,4 @@
+import { useState } from "react";
 import data from "../../static.json";
 
 const { bookables } = data;
@@ -5,21 +6,15 @@ const { bookables } = data;
 export default function BookablesList() {
   const group = "Rooms";
   const bookablesInGroup = bookables.filter(b => b.group===group)
-  
-  // It will be assigned new value when clicked
-  let bookableIndex = 1;
-  
-  function changeBookable(selectedIndex) {
-    bookableIndex = selectedIndex;
-    console.log(selectedIndex);
-  }
+  const [bookableIndex, setBookableIndex] = useState(1);
   
   return (
     <ul className="bookables items-list-nav">
       {bookablesInGroup.map((b, i) => (
-        <li key={b.id} className={i===bookableIndex ? "selected" : null}>
+        <li key={b.id} 
+          className={i===bookableIndex ? "selected" : null}>
           <button className="btn"
-            onClick={()=>changeBookable(i)}>
+            onClick={()=>setBookableIndex(i)}>
             {b.title}
           </button>
         </li>
