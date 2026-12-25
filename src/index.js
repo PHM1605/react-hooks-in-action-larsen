@@ -12,10 +12,10 @@ import UserStorage from './components/UserStorage';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <>
-    {/* <App /> */}
+    <App />
     {/* <SayHello /> */}
     {/* <WindowSizeOnce /> */}
-    <UserStorage />
+    {/* <UserStorage /> */}
   </>
 );
 
