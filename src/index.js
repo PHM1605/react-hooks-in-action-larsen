@@ -8,6 +8,8 @@ import SayHello from './components/SayHello'
 import WindowSizeOnce from './components/WindowSizeOnce'
 // Example App that "useEffect" runs when "user" variable changes
 import UserStorage from './components/UserStorage';
+// Example App illustrates the difference between "useState" and "useRef" => useRef doesn't cause re-render
+import Counter from "./components/Counter"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -16,6 +18,7 @@ root.render(
     {/* <SayHello /> */}
     {/* <WindowSizeOnce /> */}
     {/* <UserStorage /> */}
+    {/* <Counter /> */}
   </>
 );
 

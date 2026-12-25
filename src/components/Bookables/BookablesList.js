@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useReducer } from "react";
+import { Fragment, useEffect, useReducer, useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import reducer from "./reducer";
 import getData from "../../utils/api";
@@ -24,6 +24,8 @@ export default function BookablesList() {
   const bookable = bookablesInGroup[bookableIndex];
   const groups = [... new Set(bookables.map(b => b.group))]
   
+  const timerRef = useRef(null);
+  
   useEffect(() => {
     dispatch({type: "FETCH_BOOKABLES_REQUEST"});
     getData("http://localhost:3001/bookables")
@@ -36,6 +38,18 @@ export default function BookablesList() {
       payload: error
     }));
   }, []);
+  
+  // Setup Timer every 3s
+  useEffect(() => {
+    timerRef.current = setInterval(() => {
+      dispatch({type: "NEXT_BOOKABLE"})
+    }, 3000);
+    return stopPresentation; // Clear Timer when exit
+  }, [])
+  
+  function stopPresentation() {
+    clearInterval(timerRef.current);
+  }
   
   function changeGroup(event) {
     dispatch({
@@ -113,6 +127,12 @@ export default function BookablesList() {
                   />
                   Show Details
                 </label>
+                {/* To stop Timer */}
+                <button className="btn"
+                  onClick={stopPresentation}
+                >
+                  Stop
+                </button>
               </span>
             </div>
             
