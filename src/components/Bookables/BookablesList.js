@@ -1,24 +1,41 @@
-import { Fragment, useReducer } from "react";
-import data from "../../static.json";
+import { Fragment, useEffect, useReducer } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import reducer from "./reducer";
+import getData from "../../utils/api";
+import Spinner from "../UI/Spinner";
+import data from "../../static.json";
+const {sessions, days} = data;
 
-const { bookables, days, sessions } = data;
 const initialState = {
   group: "Rooms",
   bookableIndex: 0,
   hasDetails: true,
-  bookables
+  bookables: [],
+  isLoading: true,
+  error: false,
 }
 
 export default function BookablesList() {
   // Standard way to use Reducer
   const [state, dispatch] = useReducer(reducer, initialState);
-  const {group, bookableIndex, bookables, hasDetails}= state;
+  const {group, bookableIndex, bookables, hasDetails, isLoading, error}= state;
   
   const bookablesInGroup = bookables.filter(b => b.group===group)
   const bookable = bookablesInGroup[bookableIndex];
   const groups = [... new Set(bookables.map(b => b.group))]
+  
+  useEffect(() => {
+    dispatch({type: "FETCH_BOOKABLES_REQUEST"});
+    getData("http://localhost:3001/bookables")
+    .then(bookables => dispatch({
+      type: "FETCH_BOOKABLES_SUCCESS",
+      payload: bookables
+    }))
+    .catch(error => dispatch({
+      type: "FETCH_BOOKABLES_ERROR",
+      payload: error
+    }));
+  }, []);
   
   function changeGroup(event) {
     dispatch({
@@ -40,6 +57,14 @@ export default function BookablesList() {
   
   function toggleDetails() {
     dispatch({type: "TOGGLE_HAS_DETAILS"});
+  }
+  
+  if (error) {
+    return <p>{error.message}</p>
+  }
+  
+  if (isLoading) {
+    return <p><Spinner />Loading bookables...</p>
   }
   
   return (
