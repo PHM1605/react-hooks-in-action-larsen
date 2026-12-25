@@ -1,10 +1,20 @@
-import { Fragment, useState } from "react";
-import data from "../../static.json";
-const {users} = data;
+import { Fragment, useEffect, useState } from "react";
+import Spinner from "../UI/Spinner";
 
 export default function UsersList() {
+  const [users, setUsers] = useState(null);
   const [userIndex, setUserIndex] = useState(0);
-  const user = users[userIndex];
+  const user = users?.[userIndex];
+  
+  useEffect(() => {
+    fetch("http://localhost:3001/users")
+    .then(resp => resp.json())
+    .then(data => setUsers(data));
+  }, []);
+  
+  if (users == null) {
+    return <p><Spinner /> Loading users...</p>
+  }
   
   return (
     <Fragment>
