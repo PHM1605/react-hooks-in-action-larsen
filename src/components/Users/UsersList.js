@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import Spinner from "../UI/Spinner";
+import getData from "../../utils/api";
 
 export default function UsersList() {
   const [users, setUsers] = useState(null);
@@ -7,25 +8,27 @@ export default function UsersList() {
   
   const user = users?.[userIndex];
   
-  // useEffect(() => {
-  //   fetch("http://localhost:3001/users")
-  //   .then(resp => resp.json())
-  //   .then(data => setUsers(data))
-  // }, [])
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
-    async function getUsers() {
-      const resp = await fetch("http://localhost:3001/users");
-      const data = await (resp.json())
+    getData("http://localhost:3001/users")
+    .then(data => {
       setUsers(data);
-    }
-    getUsers();
+      setIsLoading(false);
+    })
+    .catch(error => {
+      setError(error);
+      setIsLoading(false);
+    })
   }, []);
   
-  if (users == null) {
-    return (
-      <p><Spinner /> Loading users...</p>
-    )
+  if (error) {
+    return <p>{error.message}</p>
+  }
+  
+  if (isLoading) {
+    return <p><Spinner /> Loading users...</p>
   }
   
   return (
