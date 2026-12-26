@@ -1,19 +1,16 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Spinner from "../UI/Spinner";
 import getData from "../../utils/api";
 
-export default function UsersList() {
-  const [users, setUsers] = useState(null);
-  const [userIndex, setUserIndex] = useState(0);
-  
-  const user = users?.[userIndex];
-  
+export default function UsersList({user, setUser}) {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  
+  const [users, setUsers] = useState(null);
+
   useEffect(() => {
     getData("http://localhost:3001/users")
     .then(data => {
+      setUser(data[0]);
       setUsers(data);
       setIsLoading(false);
     })
@@ -21,7 +18,7 @@ export default function UsersList() {
       setError(error);
       setIsLoading(false);
     })
-  }, []);
+  }, [setUser]);
   
   if (error) {
     return <p>{error.message}</p>
@@ -32,33 +29,18 @@ export default function UsersList() {
   }
   
   return (
-    <Fragment>
-      <ul className="users items-list-nav">
-        {users.map((u, i) => (
-          <li key={u.id}
-            className={i === userIndex ? "selected" : null }
+    <ul className="users items-list-nav">
+      {users.map(u => (
+        <li key={u.id}
+          className={u.id === user?.id ? "selected" : null }
+        >
+          <button className="btn"
+            onClick={() => setUser(u)}
           >
-            <button className="btn"
-              onClick={() => setUserIndex(i)}
-            >
-              {u.name}
-            </button>
-          </li>
-        ))}
-      </ul>
-      
-      {user && (
-        <div className="item user">
-          <div className="item-header">
-            <h2>{user.name}</h2>
-          </div>
-          <div className="user-details">
-            <h3>{user.title}</h3>
-            <p>{user.notes}</p>
-          </div>
-        </div>
-      )}
-    </Fragment>
-    
+            {u.name}
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
