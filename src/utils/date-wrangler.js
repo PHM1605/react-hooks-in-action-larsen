@@ -15,3 +15,8 @@ export function getWeek(forDate, daysOffset=0) {
     end: addDays(date, 6-day) // if Monday => Week End = 5 days later = Saturday
   }
 }
+
+// e.g. "2020-08-03"
+export function shortISO(date) {
+  return date.toISOString().split("T")[0]
+}
