@@ -10,12 +10,9 @@ export default function BookablesList({bookable, setBookable}) {
   const [isLoading, setIsLoading] = useState(true);
   
   const group = bookable?.group;
-  
   const bookablesInGroup = bookables.filter(b => b.group===group)
   const groups = [... new Set(bookables.map(b => b.group))]
-  
-  const nextButtonRef = useRef();
-  
+    
   useEffect(() => {
     getData("http://localhost:3001/bookables")
     .then(bookables => {
@@ -35,11 +32,6 @@ export default function BookablesList({bookable, setBookable}) {
       b => b.group === event.target.value
     );
     setBookable(bookablesInSelectedGroup[0]);
-  }
-  
-  function changeBookable(selectedBookable) {
-    setBookable(selectedBookable);
-    nextButtonRef.current.focus();
   }
   
   function nextBookable () {
@@ -71,7 +63,7 @@ export default function BookablesList({bookable, setBookable}) {
             className={b.id===bookable.id ? "selected" : null}
           >
             <button className="btn"
-              onClick={()=>changeBookable(b)}>
+              onClick={()=>setBookable(b)}>
               {b.title}
             </button>
           </li>
@@ -81,7 +73,6 @@ export default function BookablesList({bookable, setBookable}) {
       <p>
         <button className="btn"
           onClick={nextBookable}
-          ref={nextButtonRef}
           autoFocus
         >
           <FaArrowRight />
