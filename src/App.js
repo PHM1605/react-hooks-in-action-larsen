@@ -1,9 +1,9 @@
-import SayHello from "./SayHello";
+import WindowSizer from "./WindowSizer";
 
 export default function App() {
   return (
     <div className="App">
-      <SayHello />
+      <WindowSizer />
     </div>
   )
 }
