@@ -6,7 +6,7 @@ import UserContext from "./UserContext";
 export default function UsersPage() {
   const [user, setUser] = useState(null); // when click to choose
   
-  const {user: loggedInUser} = useContext(UserContext); // in Context
+  const loggedInUser = useContext(UserContext); // in Context
   
   const currentUser = user || loggedInUser
   
