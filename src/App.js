@@ -1,9 +1,9 @@
-import WindowSizer from "./WindowSizer";
+import UserPicker from "./UserPicker";
 
 export default function App() {
   return (
     <div className="App">
-      <WindowSizer />
+      <UserPicker />
     </div>
   )
 }
