@@ -13,13 +13,12 @@ import UsersPage from "./Users/UsersPage";
 import UserPicker from "./Users/UserPicker";
 
 import UserContext from "./Users/UserContext";
-import { useState } from "react";
 
 function App() {
   const [user, setUser] = useState();
   
   return (
-    <UserContext.Provider value={user}>
+    <UserContext.Provider value={{user, setUser}}>
       <Router>
         <div className="App">
           <header>
@@ -46,7 +45,7 @@ function App() {
               </ul>
             </nav>
             
-            <UserPicker user={user} setUser={setUser}/>
+            <UserPicker />
           </header>
           
           <Routes>

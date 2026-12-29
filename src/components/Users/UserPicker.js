@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import data from "../../static.json";
 import Spinner from "../UI/Spinner";
+import UserContext from "./UserContext";
 const {users} = data;
 
-export default function UserPicker({user, setUser}) {
+export default function UserPicker() {
   const [users, setUsers] = useState(null);
+  
+  const {user, setUser} = useContext(UserContext);
   
   useEffect(() => {
     fetch("http://localhost:3001/users")
