@@ -19,7 +19,7 @@ export function useUser() {
   const user = useContext(UserContext);
   const setUser = useContext(UserSetContext);
   
-  if (!user) {
+  if (!setUser) {
     throw new Error("The UserProvider is missing");
   }
   

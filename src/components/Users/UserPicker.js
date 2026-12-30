@@ -1,21 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Spinner from "../UI/Spinner";
 
 import { useUser } from "./UserContext";
+import useFetch from "../../utils/useFetch";
 
-export default function UserPicker() {
-  const [users, setUsers] = useState(null);
-  
+export default function UserPicker() {  
   const [user, setUser] = useUser();
   
+  const {data: users = [], status} = useFetch("http://localhost:3001/users");
+  
   useEffect(() => {
-    fetch("http://localhost:3001/users")
-    .then(resp => resp.json())
-    .then(data => {
-      setUsers(data);
-      setUser(data[0]);
-    });
-  }, [setUser]);
+    setUser(users[0]);
+  }, [users]);
   
   function handleSelect(e) {
     const selectedId = parseInt(e.target.value, 10);
@@ -23,8 +19,12 @@ export default function UserPicker() {
     setUser(selectedUser);
   }
   
-  if (users === null) {
+  if (status === "loading") {
     return <Spinner />
+  }
+  
+  if (status === "error") {
+    return <span>Error!</span>
   }
   
   return (
