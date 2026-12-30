@@ -1,13 +1,12 @@
 import { useContext, useState } from "react";
 import UsersList from "./UsersList";
 import UserDetails from "./UserDetails";
-import UserContext from "./UserContext";
+import { useUser } from "./UserContext";
 
 export default function UsersPage() {
   const [user, setUser] = useState(null); // when click to choose
-  
-  const loggedInUser = useContext(UserContext); // in Context
-  
+  const [loggedInUser] = useUser();
+    
   const currentUser = user || loggedInUser
   
   return (

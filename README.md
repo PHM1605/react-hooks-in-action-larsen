@@ -10,4 +10,5 @@ Notice the folder structure, that's the template for organizing React states & r
 ```sh
 npm i -g json-server
 json-server --watch db.json --port 3001
+npm start
 ```

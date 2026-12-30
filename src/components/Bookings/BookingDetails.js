@@ -1,11 +1,10 @@
-import { useContext } from "react";
+import { useUser } from "../Users/UserContext";
 import Booking from "./Booking";
-import UserContext from "../Users/UserContext";
 import { FaEdit } from "react-icons/fa";
 
 export default function BookingDetails({booking, bookable}) {
   // to decide to show Edit Button or not
-  const user = useContext(UserContext);
+  const [user] = useUser();
   const isBooker = booking && user && (booking.bookerId === user.id); // is current selected User the owner of Booking?
   
   return (
