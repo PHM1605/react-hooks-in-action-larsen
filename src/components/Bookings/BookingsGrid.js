@@ -9,12 +9,6 @@ export default function BookingsGrid({week, bookable, booking, setBooking}) {
   const {bookings, status, error} = useBookings(bookable?.id, week.start, week.end);
   const {grid, sessions, dates} = useGrid(bookable, week.start)
   
-  
-  // deselect Booking when switching weeks or bookables
-  useEffect(() =>{
-    setBooking(null);
-  }, [bookable, week.start, setBooking])
-  
   function cell(session, date) {
     // no data => cellData = {session, date, bookableId, title: ""}
     // with Booking data => cellData = {session, date, bookableId, title, bookerId, id}

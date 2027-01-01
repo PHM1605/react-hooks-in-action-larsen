@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import {shortISO} from "../../utils/date-wrangler";
+import {shortISO, isDate} from "../../utils/date-wrangler";
 import useFetch from "../../utils/useFetch";
 import {getGrid, transformBookings} from "./grid-builder";
+import { useSearchParams } from "react-router-dom";
 
 export function useBookings (bookableId, startDate, endDate) {
   const start = shortISO(startDate);
@@ -24,4 +25,38 @@ export function useGrid(bookable, startDate) {
     () => bookable ? getGrid(bookable, startDate) : {},
     [bookable, startDate]
   );
+}
+
+// returns: {date, bookableId}
+export function useBookingsParams() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const searchDate = searchParams.get("date");
+  const bookableId = searchParams.get("bookableId");
+
+  // check if Date is valid; if not get current Date
+  const date = isDate(searchDate) ? new Date(searchDate) : new Date();
+  // Try convert bookableId to Integer
+  const idInt = parseInt(bookableId, 10);
+  const hasId = !isNaN(idInt);
+
+  // to set Parameters on URL => create {bookableId, date} object
+  function setBookingsDate(date) {
+    const params = {};
+    if (hasId) {
+      params.bookableId = bookableId;
+    }
+    if (isDate(date)) {
+      params.date = date;
+    }
+    if (params.date || params.bookableId !== undefined) {
+      setSearchParams(params, {replace: true});
+    }
+  }
+
+  return {
+    date,
+    bookableId: hasId ? idInt : undefined,
+    setBookingsDate // include the Function to set Parameters
+  }
 }
