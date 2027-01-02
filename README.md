@@ -9,6 +9,8 @@ Notice the folder structure, that's the template for organizing React states & r
 ## Setup mockup test server
 ```sh
 npm i -g json-server
+npm i @tanstack/react-query
 json-server --watch db.json --port 3001
+json-server --watch db.json --port 3001 --delay 3000
 npm start
 ```
