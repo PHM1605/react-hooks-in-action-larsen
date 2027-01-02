@@ -11,6 +11,6 @@ Notice the folder structure, that's the template for organizing React states & r
 npm i -g json-server
 npm i @tanstack/react-query
 json-server --watch db.json --port 3001
-json-server --watch db.json --port 3001 --delay 3000
+npx json-server@0.17.4 --watch db.json --port 3001 --delay 3000
 npm start
 ```

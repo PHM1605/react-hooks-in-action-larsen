@@ -1,13 +1,18 @@
-import { useState, Fragment, useCallback } from "react";
+import { Link, useParams } from "react-router-dom";
+import { FaPlus } from "react-icons/fa";
+import { useQuery } from "@tanstack/react-query";
+import getData from "../../utils/api";
+
 import BookablesList from "./BookablesList";
 import BookableDetails from "./BookableDetails";
 import PageSpinner from "../UI/PageSpinner";
-import useFetch from "../../utils/useFetch";
-import { Link, useParams } from "react-router-dom";
-import { FaPlus } from "react-icons/fa";
 
 export default function BookablesView() {
-  const {data: bookables=[], status, error} = useFetch("http://localhost:3001/bookables");
+  const {data: bookables=[], status, error} = useQuery({
+    queryKey: "bookables",
+    queryFn: () => getData("http://localhost:3001/bookables") 
+  });
+
   const {id} = useParams(); 
   
   // bookable: {id, group, title, notes, days, sessions}
@@ -19,7 +24,7 @@ export default function BookablesView() {
     return <p>{error.message}</p>
   }
 
-  if (status === "loading") {
+  if (status === "pending") {
     return <PageSpinner />
   }
   
