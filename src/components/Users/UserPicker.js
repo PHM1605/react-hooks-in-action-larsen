@@ -2,16 +2,20 @@ import { useEffect } from "react";
 import Spinner from "../UI/Spinner";
 
 import { useUser } from "./UserContext";
-import useFetch from "../../utils/useFetch";
+import { useQuery } from "@tanstack/react-query";
+import getData from "../../utils/api";
 
 export default function UserPicker() {  
   const [user, setUser] = useUser();
   
-  const {data: users = [], status} = useFetch("http://localhost:3001/users");
+  const {data: users = [], status} = useQuery({
+    queryKey: "users",
+    queryFn: () => getData("http://localhost:3001/users")
+  });
   
   useEffect(() => {
     setUser(users[0]);
-  }, [users]);
+  }, [users, setUser]);
   
   function handleSelect(e) {
     const selectedId = parseInt(e.target.value, 10);
